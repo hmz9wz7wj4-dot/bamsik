@@ -1,6 +1,6 @@
 {
   "_설명": "카톡 특가방 글에 거는 특가 카드. 쿠팡 링크는 이 페이지에서만 노출(파트너스 운영정책: 메신저로 쿠팡 링크 직접 발송 금지). link는 index.html 카테고리 목록에 있는 쿠팡 링크여야 하고, 이름·사진·실사용 표시는 거기서 가져온다. price는 checked_at 시각에 쿠팡에서 직접 본 가격만. usual(평소가)은 우리 가격기록 근거(usual_basis)가 있을 때만 넣는다.",
-  "room_url": "",
+  "room_url": "https://open.kakao.com/o/g8pNdu2i",
   "deals": [
     {
       "link": "https://link.coupang.com/a/juZ2mEKvoi",
