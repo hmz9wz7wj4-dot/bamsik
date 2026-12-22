@@ -96,7 +96,18 @@ def main() -> int:
         code = href.rstrip("/").rsplit("/", 1)[-1]
         if not re.fullmatch(r"[A-Za-z0-9]{6,20}", code):
             sys.exit(f"링크 형식 오류: {href}")
-        r = rows.get(href)
+        cat = d.get("category", "pet")
+        if cat in ("life", "appliance"):
+            # 반려용품이 아닌 특가(밤식이 엄마아빠 특가): 쇼핑 페이지 목록에는 넣지 않고 이름·사진을 직접 받는다.
+            if not d.get("name") or not str(d.get("img", "")).startswith("https://"):
+                sys.exit(f"생활·가전 특가는 name·img(https) 필요: {href}")
+            if not href.startswith("https://link.coupang.com/a/"):
+                sys.exit(f"쿠팡 파트너스 링크가 아님: {href}")
+            r = {"href": href, "img": e(d["img"]), "tag": cat, "nm": e(d["name"])}
+        elif cat != "pet":
+            sys.exit(f"알 수 없는 category: {cat}")
+        else:
+            r = rows.get(href)
         if r is None:
             sys.exit(f"카테고리 목록에 없는 링크: {href}")
         if not isinstance(d.get("price"), int) or not d.get("checked_at"):
@@ -104,8 +115,12 @@ def main() -> int:
         usual = d.get("usual")
         if usual is not None and not d.get("usual_basis"):
             sys.exit(f"평소가에는 근거(usual_basis) 필요: {r['nm']}")
-        use = r["tag"] == "use"
-        tag = '<span class="tag use">밤식이 실사용</span>' if use else '<span class="tag rec">추천 · 밤식이는 안 써요</span>'
+        if r["tag"] == "use":
+            tag = '<span class="tag use">밤식이 실사용</span>'
+        elif r["tag"] == "rec":
+            tag = '<span class="tag rec">추천 · 밤식이는 안 써요</span>'
+        else:
+            tag = '<span class="tag rec">밤식이 엄마아빠 특가</span>'
         nm = r["nm"]  # index.html 에서 이미 escape 된 텍스트
         url = f"{SITE}/deals/{code}/"
         price = f'<p class="price">{won(d["price"])}<small>{e(d["checked_at"])} 확인</small></p>'
