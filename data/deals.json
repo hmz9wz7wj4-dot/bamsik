@@ -3,18 +3,18 @@
  "room_url": "https://open.kakao.com/o/g8pNdu2i",
  "deals": [
   {
+   "link": "https://link.coupang.com/a/juZ5fxe0pE",
+   "price": 6000,
+   "checked_at": "12/22 15:00",
+   "basis": "쿠팡 '강아지 간식' 판매량 1위 · 리뷰 3만+",
+   "comment": "밤식이 영상에 자주 나오는 그 간식이에요. 냄새 맡으면 앉아부터 해요."
+  },
+  {
    "link": "https://link.coupang.com/a/juZ2mEKvoi",
    "price": 23200,
    "checked_at": "12/22 14:45",
    "basis": "쿠팡 '강아지 배변패드' 판매량 1위 · 리뷰 19만+",
    "comment": "밤식이가 아기 때부터 쓰는 패드예요. 하루에 여러 장 써서 대용량이 이득이에요."
-  },
-  {
-   "link": "https://link.coupang.com/a/juZ5fxe0pE",
-   "price": 6000,
-   "checked_at": "2026-12-15",
-   "basis": "쿠팡 '강아지 간식' 판매량 1위 · 리뷰 3만+",
-   "comment": "밤식이 영상에 자주 나오는 그 간식이에요. 냄새 맡으면 앉아부터 해요."
   },
   {
    "link": "https://link.coupang.com/a/ju0e9vSW5J",
