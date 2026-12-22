@@ -1,27 +1,27 @@
 {
-  "_설명": "카톡 특가방 글에 거는 특가 카드. 쿠팡 링크는 이 페이지에서만 노출(파트너스 운영정책: 메신저로 쿠팡 링크 직접 발송 금지). link는 index.html 카테고리 목록에 있는 쿠팡 링크여야 하고, 이름·사진·실사용 표시는 거기서 가져온다. price는 checked_at 시각에 쿠팡에서 직접 본 가격만. usual(평소가)은 우리 가격기록 근거(usual_basis)가 있을 때만 넣는다.",
-  "room_url": "https://open.kakao.com/o/g8pNdu2i",
-  "deals": [
-    {
-      "link": "https://link.coupang.com/a/juZ2mEKvoi",
-      "price": 23200,
-      "checked_at": "2026-12-15",
-      "basis": "쿠팡 '강아지 배변패드' 판매량 1위 · 리뷰 19만+",
-      "comment": "밤식이가 아기 때부터 쓰는 패드예요. 하루에 여러 장 써서 대용량이 이득이에요."
-    },
-    {
-      "link": "https://link.coupang.com/a/juZ5fxe0pE",
-      "price": 6000,
-      "checked_at": "2026-12-15",
-      "basis": "쿠팡 '강아지 간식' 판매량 1위 · 리뷰 3만+",
-      "comment": "밤식이 영상에 자주 나오는 그 간식이에요. 냄새 맡으면 앉아부터 해요."
-    },
-    {
-      "link": "https://link.coupang.com/a/ju0e9vSW5J",
-      "price": 37630,
-      "checked_at": "2026-12-15",
-      "basis": "물 잘 안 먹는 아이 보호자들이 많이 찾는 제품",
-      "comment": "밤식이는 아직 안 써본 제품이에요. 겨울엔 음수량이 줄어서 찾는 분이 늘어요."
-    }
-  ]
+ "_설명": "카톡 특가방 글에 거는 특가 카드. 쿠팡 링크는 이 페이지에서만 노출(파트너스 운영정책: 메신저로 쿠팡 링크 직접 발송 금지). link는 index.html 카테고리 목록에 있는 쿠팡 링크여야 하고, 이름·사진·실사용 표시는 거기서 가져온다. price는 checked_at 시각에 쿠팡에서 직접 본 가격만. usual(평소가)은 우리 가격기록 근거(usual_basis)가 있을 때만 넣는다.",
+ "room_url": "https://open.kakao.com/o/g8pNdu2i",
+ "deals": [
+  {
+   "link": "https://link.coupang.com/a/juZ2mEKvoi",
+   "price": 23200,
+   "checked_at": "12/22 14:45",
+   "basis": "쿠팡 '강아지 배변패드' 판매량 1위 · 리뷰 19만+",
+   "comment": "밤식이가 아기 때부터 쓰는 패드예요. 하루에 여러 장 써서 대용량이 이득이에요."
+  },
+  {
+   "link": "https://link.coupang.com/a/juZ5fxe0pE",
+   "price": 6000,
+   "checked_at": "2026-12-15",
+   "basis": "쿠팡 '강아지 간식' 판매량 1위 · 리뷰 3만+",
+   "comment": "밤식이 영상에 자주 나오는 그 간식이에요. 냄새 맡으면 앉아부터 해요."
+  },
+  {
+   "link": "https://link.coupang.com/a/ju0e9vSW5J",
+   "price": 37630,
+   "checked_at": "2026-12-15",
+   "basis": "물 잘 안 먹는 아이 보호자들이 많이 찾는 제품",
+   "comment": "밤식이는 아직 안 써본 제품이에요. 겨울엔 음수량이 줄어서 찾는 분이 늘어요."
+  }
+ ]
 }
