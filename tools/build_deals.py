@@ -108,6 +108,9 @@ def main() -> int:
             sys.exit(f"알 수 없는 category: {cat}")
         else:
             r = rows.get(href)
+            if r is None and d.get("name") and str(d.get("img", "")).startswith("https://") and href.startswith("https://link.coupang.com/a/"):
+                # 2026-12-24 대표 OK: 쇼핑 페이지 목록 밖의 반려용품 특가(가격 추적 근거로 고른 상품)는 이름·사진을 직접 받는다.
+                r = {"href": href, "img": e(d["img"]), "tag": "rec", "nm": e(d["name"])}
         if r is None:
             sys.exit(f"카테고리 목록에 없는 링크: {href}")
         if not isinstance(d.get("price"), int) or not d.get("checked_at"):
