@@ -2,8 +2,9 @@
 <title>밤식이네 쇼핑 목록</title>
 <meta name="description" content="진돗개 밤식이가 실제로 쓰는 용품과 비슷한 추천 제품 모음">
 <meta property="og:title" content="밤식이네 쇼핑 목록"><meta property="og:description" content="진돗개 밤식이가 실제로 쓰는 용품과 비슷한 추천 제품">
-<meta name="theme-color" content="#fee500">
+<meta name="theme-color" content="#17764f">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gasoek+One&text=%EB%B0%A4%EC%8B%9D%EC%9D%B4&display=swap">
 <style>
 :root{color-scheme:light;--ink:#21150f;--sub:#5d4a40;--pink:#f59a9c;--pink-l:#fddcd9;--green:#a9cf8c;--green-d:#2f5b2a;--line:#e6dfda;--kakao:#fee500}
 *{box-sizing:border-box;min-width:0}
@@ -88,10 +89,54 @@ footer{border-top:1px solid var(--line);color:var(--sub)}
 @media(max-width:759px){#popular .grid{row-gap:22px}}
 @media(min-width:760px){.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:1000px){#videos .vs{grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-inline:auto;padding-inline:0;max-width:calc(1240px - 2*max(16px,3vw));overflow:visible}}
+
+/* 첫 화면 2026-12-25 */
+.hero{position:relative;--g:#17764f;--p:#ffc3cd;isolation:isolate;color:#fff;height:calc(100svh - 64px);min-height:580px;max-height:1060px;overflow:hidden;background:radial-gradient(ellipse 60% 55% at 50% 52%,#239a69,var(--g) 100%);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.hero:active{cursor:grabbing}
+.hero .top{position:absolute;z-index:60;inset:0 0 auto;display:flex;align-items:center;gap:20px;padding:14px max(16px,2.6vw);font-weight:650;font-size:15px}
+.hero .top b{font-weight:750;margin-right:auto}
+.hero .top a{min-height:44px;display:flex;align-items:center}
+.hero .top .room{flex:none;background:#fee500;color:#191600;padding:0 18px;border-radius:22px;font-weight:750}
+.hero h1{position:absolute;z-index:5;left:0;right:0;top:9svh;display:flex;justify-content:space-between;padding:0 1.5vw;font:400 min(33vw,66svh)/.98 "Gasoek One","Pretendard Variable",sans-serif;color:var(--p);pointer-events:none}
+.hero h1 span{display:block;animation:up .9s cubic-bezier(.16,1,.3,1) both}
+.hero h1 span:nth-child(2){animation-delay:.07s}
+.hero h1 span:nth-child(3){animation-delay:.14s}
+.hero .dog{position:absolute;z-index:30;left:50%;bottom:-22svh;height:86svh;max-height:946px;transform:translateX(-52%);pointer-events:none;filter:drop-shadow(0 24px 40px rgba(6,40,25,.4))}
+.hero .dog img{height:100%;display:block;animation:pop 1s .12s cubic-bezier(.16,1,.3,1) both}
+.hero .it{position:absolute;left:0;top:0;width:var(--s);height:var(--s);will-change:transform}
+.hero .it img{width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 14px 16px rgba(6,40,25,.35))}
+.hero .foot{position:absolute;z-index:70;inset:auto 0 0;padding:0 max(16px,2.6vw) 20px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;pointer-events:none}
+.hero .foot>*{pointer-events:auto}
+.hero .say{max-width:19em}
+.hero .say strong{display:block;font-size:clamp(20px,1.9vw,28px);line-height:1.25;font-weight:750;margin-bottom:8px}
+.hero .law{font-size:13px}
+.hero .now{display:flex;align-items:center;gap:18px;background:#fff;color:var(--ink);border-radius:20px;padding:10px 10px 10px 20px;transition:transform .16s cubic-bezier(.16,1,.3,1)}
+.hero .now:active{transform:scale(.97)}
+.hero .now span{width:14.5em;font-size:15px;line-height:1.3;font-weight:650}
+.hero .now em{display:block;font-style:normal;font-weight:800;font-size:18px;margin-top:2px}
+.hero .now i{font-style:normal;font-weight:750;background:var(--p);border-radius:12px;min-height:52px;padding:0 20px;display:flex;align-items:center;white-space:nowrap}
+@keyframes up{from{transform:translateY(60%);opacity:0}}
+@keyframes pop{from{transform:translateY(35%)}}
+@media(max-width:760px){.hero .top{gap:12px;padding-top:8px}
+.hero .top .sns{display:none}
+.hero h1{top:10svh;font-size:34vw;padding:0 1vw}
+.hero .dog{height:86svh;bottom:-9svh}
+.hero .foot{flex-direction:column;align-items:stretch;gap:10px;padding-bottom:14px}
+.hero .say{max-width:none;order:2}
+.hero .say strong{display:none}
+.hero .now span{flex:1;width:auto}
+.hero .law{font-size:12.5px}
+.hero::after{content:"";position:absolute;z-index:65;inset:auto 0 0;height:150px;background:linear-gradient(transparent,var(--g) 55%);pointer-events:none}
+}
+@media(prefers-reduced-motion:reduce){.hero h1 span,.hero .dog img{animation:none}
+}
+.hero .law{max-width:none;margin:0;padding:0;color:inherit}.hero h1{letter-spacing:0}.hero .dog img{width:auto;max-width:none}.hero .it{display:block;-webkit-user-drag:none;-webkit-touch-callout:none}#best{padding-top:26px}
 </style></head><body>
-<a class="room" href="https://open.kakao.com/o/g8pNdu2i" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg><span><b>밤식이네 특가 알림방</b><small>강아지·고양이 용품 특가를 카톡으로 먼저 받아보세요</small></span><i>입장하기</i></a>
-<header class="head"><img src="img/face.jpg" alt="밤식이 얼굴"><div><h1>밤식이네 쇼핑 목록</h1><p>진돗개 밤식이가 직접 써 본 것부터 보여드려요</p></div><nav class="sns"><a href="https://www.youtube.com/@bamsik_ne" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/bamsik_ne/" target="_blank" rel="noopener">Instagram</a></nav></header>
-<p class="law">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+<header class="hero" id="h"><div class="top"><b>밤식이네 쇼핑 목록</b><a class="sns" href="https://www.youtube.com/@bamsik_ne" target="_blank" rel="noopener">YouTube</a><a class="sns" href="https://www.instagram.com/bamsik_ne/" target="_blank" rel="noopener">Instagram</a><a class="room" href="https://open.kakao.com/o/g8pNdu2i" target="_blank" rel="noopener">특가 알림방</a></div>
+<h1 aria-label="밤식이"><span>밤</span><span>식</span><span>이</span></h1>
+<div class="dog"><img src="img/hero_dog.webp" width="848" height="1700" fetchpriority="high" alt="앞발을 세우고 앉은 진돗개 밤식이"></div>
+<div class="foot"><div class="say"><strong>밤식이가 직접 써 본 것부터 보여드려요</strong><p class="law">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div>
+<a class="now" id="now" target="_blank" rel="sponsored noopener"><span><b id="nm" style="font-weight:650"></b><em id="pr"></em></span><i>구매하기</i></a></div></header>
 <section class="in" id="best"><h2>밤식이도 쓰는 쿠팡 인기템 3</h2><div class="grid three">
 <a class="pick" href="https://link.coupang.com/a/juZ2mEKvoi" data-k="use" target="_blank" rel="sponsored noopener"><span class="pimg"><img src="https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/5207559310657067-8eecc729-80aa-4371-8164-76fd9a32bbf0.jpg" alt="" referrerpolicy="no-referrer" onerror="this.classList.add('x')"><b class="rank">배변패드 판매량 1위</b></span><span class="meta"><span class="tag use">밤식이 실사용</span><span class="nm">탐사 실속형 배변패드</span><small>리뷰 19만 7천+ · 100매 실속형</small></span><span class="side"><span class="pr">2만원대</span><span class="buy">구매하기</span></span></a>
 <a class="pick" href="https://link.coupang.com/a/juZ5fxe0pE" data-k="use" target="_blank" rel="sponsored noopener"><span class="pimg"><img src="https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/2025/12/22/12/0/7519e144-305b-43eb-855f-845550c08cab.jpg" alt="" referrerpolicy="no-referrer" onerror="this.classList.add('x')"><b class="rank">강아지 간식 판매량 1위</b></span><span class="meta"><span class="tag use">밤식이 실사용</span><span class="nm">페페로니 진짜 오메가3 져키 (연어)</span><small>리뷰 3만 3천+ · 연어 오메가3 져키</small></span><span class="side"><span class="pr">6천원대</span><span class="buy">구매하기</span></span></a>
@@ -161,4 +206,27 @@ const R=d.querySelector('.room'),B=d.getElementById('bar');let t;
 const f=()=>{let k=-1;S.forEach((s,i)=>{if(s.getBoundingClientRect().top<160)k=i});K.forEach((a,i)=>a.classList.toggle('on',i===k));
 if(k>=0&&N.scrollWidth>N.clientWidth)N.scrollTo({left:K[k].offsetLeft-16});B.classList.toggle('up',R.getBoundingClientRect().bottom<0)};
 addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(f,40)},{passive:true});f()}</script>
+<script>{
+const L='https://link.coupang.com/a/',D=[[1,'페페로니 진짜 오메가3 져키 (연어)','6천원대','juZ5fxe0pE',1],[3,'옥희독희 꼬임방지 자동 리드줄','1만원대','juZ9pQ1UVo',1.05],[2,'탐사 리얼 촉촉 큐브 져키','1만원대','juZ9LT35l8',1],[10,'포포몽 산책 후엔 발티슈','2천원대','ju0bbtQb92',1],[11,'탐사 강아지 물통','4천원대','ju0bSrAYH6',1.05],[8,'탐사 퍼피 도그푸드','9천원대','juZZFwHF48',1.1],[12,'슈퍼포우 덴탈츄 부스터 장난감','1만원대','juZ24yEN08',1],[0,'탐사 실속형 배변패드','2만원대','juZ2mEKvoi',1]];
+const h=document.getElementById('h'),now=document.getElementById('now'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const E=D.map(d=>{const e=document.createElement('a');e.className='it';e.href=L+d[3];e.target='_blank';e.rel='sponsored noopener';e.tabIndex=-1;e.draggable=false;e.setAttribute('aria-hidden','true');e.innerHTML=`<img src="img/hero_p${d[0]}.webp" alt="">`;h.append(e);return e});
+let on=true,hold=false,moved=0,a=Math.PI/2,v=0,drag=null,last=0,cur=-1,t0=performance.now();
+const N=D.length;
+function draw(t){const dt=Math.min(50,t-last);last=t;if(!drag&&!hold){v+=((still?0:.00022)-v)*.03;a+=v*dt}
+const W=h.clientWidth,H=h.clientHeight,ph=W<=760,S=ph?W*.33:Math.min(W*.165,H*.26),rx=ph?W*.43:Math.min(W*.4,H*.78),cy=H*(ph?.67:.69),ry=H*(ph?.07:.07),k=still?1:Math.min(1,(t-t0)/1300),kk=1-Math.pow(1-k,4);
+let best=0,bz=-9;
+E.forEach((e,i)=>{const th=a+i*2*Math.PI/N+(1-kk)*2.2,z=Math.sin(th),x=Math.cos(th),s=(.62+.38*(z+1)/2)*D[i][4]*(.3+.7*kk);
+e.style.setProperty('--s',S+'px');e.style.zIndex=z>0?31+Math.round(z*20):10+Math.round(z*4);
+e.style.transform=`translate(${W/2+x*rx*kk-S/2}px,${cy+z*ry-x*H*.035-S/2}px) scale(${s}) rotate(${x*9}deg)`;e.style.opacity=kk;if(z>bz){bz=z;best=i}});
+if(best!==cur){cur=best;nm.textContent=D[best][1];pr.textContent=D[best][2];now.href=L+D[best][3]}
+if(on)requestAnimationFrame(draw)}
+const nm=document.getElementById('nm'),pr=document.getElementById('pr');
+h.addEventListener('pointerdown',e=>{if(e.target.closest('.foot,.top'))return;moved=0;drag={x:e.clientX,t:e.timeStamp};v=0});
+addEventListener('pointermove',e=>{if(!drag)return;moved+=Math.abs(drag.x-e.clientX);const d=(drag.x-e.clientX)/h.clientWidth*2.6;a+=d;v=d/Math.max(8,e.timeStamp-drag.t);drag={x:e.clientX,t:e.timeStamp}});
+for(const n of['pointerup','pointercancel'])addEventListener(n,()=>drag=null);
+h.addEventListener('click',e=>{if(moved>8&&e.target.closest('.it'))e.preventDefault()},true);
+for(const n of['pointerenter','pointerdown','focus'])now.addEventListener(n,()=>{hold=true;v=0});for(const n of['pointerleave','blur'])now.addEventListener(n,()=>hold=false);
+requestAnimationFrame(t=>{t0=last=t;draw(t)});
+new IntersectionObserver(r=>{const o=r[r.length-1].isIntersecting;if(o&&!on){on=true;requestAnimationFrame(t=>{last=t;draw(t)})}else if(!o)on=false}).observe(h);
+}</script>
 </body></html>
