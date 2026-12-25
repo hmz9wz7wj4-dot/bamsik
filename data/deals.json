@@ -6,37 +6,40 @@
    "link": "https://link.coupang.com/a/jKegIAcQZU",
    "comment": "",
    "price": 23750,
-   "checked_at": "12/25 11:21",
+   "checked_at": "12/25 19:35",
    "basis": "쿠팡 60일 평균보다 36% 낮은 60일 최저가",
    "usual": 37243,
    "usual_basis": "쿠팡 최근 60일 평균 (폴센트 12/24 확인)",
    "category": "pet",
    "name": "웰니스심플 소형견 건식사료 연어+감자 1.8kg",
-   "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/retail/images/2020/03/11/11/3/1ca73fcb-5bbd-4bef-a4f9-32b686cd42e8.jpg"
+   "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/retail/images/2020/03/11/11/3/1ca73fcb-5bbd-4bef-a4f9-32b686cd42e8.jpg",
+   "low60": 23750
   },
   {
    "link": "https://link.coupang.com/a/jKeflmzrO0",
    "comment": "",
    "price": 12380,
-   "checked_at": "12/25 11:20",
+   "checked_at": "12/25 19:34",
    "basis": "쿠팡 60일 평균보다 17% 낮은 60일 최저가",
    "usual": 14955,
    "usual_basis": "쿠팡 최근 60일 평균 (폴센트 12/24 확인)",
    "category": "pet",
    "name": "이나바 강아지 츄르 버라이어티 20p (고구마/당근) 280g",
-   "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/retail/images/2024/11/06/17/8/bd046f3b-aa09-46ab-8134-56bf1b1fe9db.jpg"
+   "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/retail/images/2024/11/06/17/8/bd046f3b-aa09-46ab-8134-56bf1b1fe9db.jpg",
+   "low60": 12380
   },
   {
    "link": "https://link.coupang.com/a/jKeg9VeFOK",
    "comment": "",
    "price": 26510,
-   "checked_at": "12/25 11:20",
+   "checked_at": "12/25 19:35",
    "basis": "쿠팡 60일 평균보다 14% 낮은 60일 최저가",
    "usual": 30910,
    "usual_basis": "쿠팡 최근 60일 평균 (폴센트 12/24 확인)",
    "category": "pet",
    "name": "하림펫푸드 더리얼 그레인프리 오븐베이크드 연어 1.6kg",
-   "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/vendor_inventory/image_audit/prod/159f187c-1eb3-4150-9255-97ebcf0e0750_fixing_v2.png"
+   "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/vendor_inventory/image_audit/prod/159f187c-1eb3-4150-9255-97ebcf0e0750_fixing_v2.png",
+   "low60": 26510
   }
  ]
 }
