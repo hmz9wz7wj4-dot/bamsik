@@ -76,6 +76,48 @@ def head(title: str, desc: str, img: str, url: str) -> str:
     )
 
 
+# 특가 목록(deals/index.html)에만 쓰는 모양. 2026-12-25 대표 "바꿔" — 전후 그림: 05_디자인/unslop시험_특가목록_20261225
+LIST_CSS = """.notice{background:none;border:0;padding:0}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:12px}.top>div{padding-bottom:20px}
+.top h1{margin:0;font-size:28px;line-height:1.25;font-weight:700}.top p{margin-top:8px;font-size:13px;line-height:1.55;color:var(--ink2)}
+.top img{width:148px;height:158px;object-fit:cover;object-position:top;flex:none}
+.list{margin-top:0;gap:0;background:var(--paper);border-radius:16px;overflow:hidden}
+.li{border:0;border-radius:0;background:none;padding:16px;gap:16px;position:relative}
+.li+.li::before{content:"";position:absolute;left:104px;right:16px;top:0;height:1px;background:var(--line)}
+.li img{border-radius:8px}.li .nm{display:block;font-weight:500;line-height:1.45}
+.li .pr{display:block;margin-top:4px;font-size:20px;font-weight:700;color:var(--ink);line-height:1.3}
+.li .at{display:block;font-size:12px;color:var(--ink2)}
+.li:active{background:var(--recbg)}a:focus-visible{outline:2px solid var(--fur-d);outline-offset:-2px}
+.more a{border:0;font-weight:500}.more a:last-child{background:var(--fur-d);color:#fff;font-weight:700}"""
+
+
+def list_page(items: list, room: str) -> str:
+    """items: (code, img, nm, price, checked_at). img·nm·checked_at 은 이미 escape 된 글."""
+    times = sorted({i[4] for i in items})
+    days = sorted({t.split(" ")[0] for t in times})
+    if len(times) == 1:
+        when = f"가격은 {times[0]}에 확인했어요."
+    elif len(days) == 1:
+        when = f"가격은 {days[0]}에 확인했어요."
+    else:
+        when = "가격을 확인한 때는 상품마다 적었어요."
+    lis = "".join(
+        f'<a class="li" href="{c}/"><img src="{img}" alt="" loading="lazy" referrerpolicy="no-referrer">'
+        f'<span><span class="nm">{nm}</span><span class="pr">{won(price)}</span>'
+        + (f'<span class="at">{at} 확인</span>' if len(days) > 1 else "") + "</span></a>"
+        for c, img, nm, price, at in items
+    )
+    return (
+        head("밤식이네 특가", "진돗개 밤식이네가 고른 강아지·고양이 용품 특가", f"{SITE}/img/hero.jpg", f"{SITE}/deals/")
+        .replace("</style>", LIST_CSS + "</style>", 1)
+        + f'<header class="top"><div><h1>밤식이네 특가</h1><p>{when} 쿠팡에서 바뀔 수 있어요.</p></div>'
+        '<img src="../img/hero_dog.webp" alt="밤식이"></header>'
+        f'<div class="list">{lis}</div><nav class="more"><a href="{SITE}/">밤식이네 쇼핑 목록</a>'
+        + (f'<a href="{html.escape(room)}" target="_blank" rel="noopener">특가 알림방</a>' if room else "")
+        + "</nav></main></body></html>"
+    )
+
+
 def main() -> int:
     page = PAGE.read_text(encoding="utf-8")
     data = json.loads(DATA.read_text(encoding="utf-8"))
@@ -143,19 +185,17 @@ def main() -> int:
         )
         desc = f"{won(d['price'])} ({d['checked_at']} 확인) · {d.get('basis', '')}"
         (OUT / code).mkdir()
-        (OUT / code / "index.html").write_text(head(f"{html.unescape(nm)} | 밤식이네 특가", desc, r["img"], url) + body, encoding="utf-8")
-        items.append(
-            f'<a class="li" href="{code}/"><img src="{r["img"]}" alt="" loading="lazy" referrerpolicy="no-referrer">'
-            f'<span><span class="nm">{nm}</span><br><span class="pr">{won(d["price"])} · {e(d["checked_at"])} 확인</span></span></a>'
-        )
-    idx = (
-        head("밤식이네 특가", "진돗개 밤식이네가 고른 강아지·고양이 용품 특가", f"{SITE}/img/hero.jpg", f"{SITE}/deals/")
-        + '<h2>밤식이네 특가</h2><div class="list">' + "".join(items) + "</div>"
-        + f'<nav class="more"><a href="{SITE}/">밤식이네 쇼핑 목록</a>'
-        + (f'<a href="{e(room)}" target="_blank" rel="noopener">특가 알림방</a>' if room else "")
-        + "</nav></main></body></html>"
-    )
-    (OUT / "index.html").write_text(idx, encoding="utf-8")
+        og = r["img"]
+        try:  # 2026-12-25 대표 '이거 좋다': 링크 미리보기 자리에 가격 비교 그림
+            sys.path.insert(0, str(pathlib.Path(__file__).parent))
+            import og_image
+            if og_image.make({**d, "name": html.unescape(nm), "img": html.unescape(r["img"])}, OUT / code / "og.png"):
+                og = f"{url}og.png?v={re.sub(r'[^0-9]', '', d['checked_at'])}"
+        except Exception as ex:  # noqa: BLE001
+            print(f"가격 비교 그림 실패({code}): {ex}")
+        (OUT / code / "index.html").write_text(head(f"{html.unescape(nm)} | 밤식이네 특가", desc, og, url) + body, encoding="utf-8")
+        items.append((code, r["img"], nm, d["price"], e(d["checked_at"])))
+    (OUT / "index.html").write_text(list_page(items, room), encoding="utf-8")
     print(f"특가 카드 {len(items)}개 생성 → deals/")
     return 0
 
