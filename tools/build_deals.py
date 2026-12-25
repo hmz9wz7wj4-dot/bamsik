@@ -121,7 +121,7 @@ def main() -> int:
         if r["tag"] == "use":
             tag = '<span class="tag use">밤식이 실사용</span>'
         elif r["tag"] == "rec":
-            tag = '<span class="tag rec">추천 · 밤식이는 안 써요</span>'
+            tag = '<span class="tag rec">특가</span>'
         else:
             tag = '<span class="tag rec">밤식이 엄마아빠 특가</span>'
         nm = r["nm"]  # index.html 에서 이미 escape 된 텍스트
@@ -133,7 +133,7 @@ def main() -> int:
             f'<article class="card"><div class="pimg"><img src="{r["img"]}" alt="" referrerpolicy="no-referrer"></div>'
             f'<div class="bd">{tag}<h1>{nm}</h1>{price}'
             f'<p class="basis">{e(d.get("basis", ""))}</p>'
-            f'<p class="cm">{e(d.get("comment", ""))}</p>'
+            + (f'<p class="cm">{e(d["comment"])}</p>' if d.get("comment") else "") +
             '<p class="chk">가격·재고·카드 할인은 수시로 바뀌어요. 결제 전에 쿠팡에서 꼭 확인해 주세요.</p>'
             f'<a class="buy" href="{href}" target="_blank" rel="sponsored noopener">쿠팡에서 보기</a></div></article>'
             '<nav class="more"><a href="../">다른 특가 보기</a>'
