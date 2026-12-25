@@ -14,7 +14,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGE = ROOT / "index.html"
 DATA = ROOT / "data" / "videos.json"
 START, END = "<!-- VIDEOS:START -->", "<!-- VIDEOS:END -->"
-ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>'
+PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'
 
 ROW = re.compile(
     r'<a class="row" href="(?P<href>[^"]+)".*?<img src="(?P<img>[^"]+)".*?'
@@ -44,32 +44,28 @@ def main() -> int:
             if r["tag"] != "use":
                 sys.exit(f"밤식이 실사용이 아닌 제품: {r['nm']} ({v['title']})")
             items.append(
-                f'<a class="vit" href="{href}" target="_blank" rel="sponsored noopener">'
-                f'<span class="thumb"><img src="{r["img"]}" alt="" loading="lazy" referrerpolicy="no-referrer" '
-                f"onerror=\"this.parentNode.classList.add('nf')\"></span>"
-                f'<span class="meta"><span class="nm">{r["nm"]}</span><span class="pr">{r["pr"]}</span></span>'
-                f'<span class="buy">구매</span></a>'
+                f'<a class="vi" href="{href}" target="_blank" rel="sponsored noopener">'
+                f'<span><img src="{r["img"]}" alt="" loading="lazy" referrerpolicy="no-referrer" '
+                f"onerror=\"this.classList.add('x')\"></span>"
+                f'<strong>{r["nm"]}<b>{r["pr"]}</b></strong><i>구매</i></a>'
             )
         t = html.escape(v["title"])
         cards.append(
-            f'<article class="vcard"><a class="vtop" href="https://www.youtube.com/shorts/{vid}" target="_blank" rel="noopener">'
-            f'<span class="vimg"><img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶ 영상 보기</span></span>'
-            f'<span class="vtt"><small>{html.escape(v["date"])} · {html.escape(v.get("note", ""))}</small><b>{t}</b></span></a>'
-            f'<div class="vits">{"".join(items)}</div></article>'
+            f'<article class="v"><a class="vh" href="https://www.youtube.com/shorts/{vid}" target="_blank" rel="noopener">'
+            f'<span class="vp"><img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy">{PLAY}</span>'
+            f'<span><small>{html.escape(v["date"])} · {html.escape(v.get("note", ""))}</small><strong>{t}</strong><u>영상 보기</u></span></a>'
+            f'{"".join(items)}</article>'
         )
 
     section = (
-        f'{START}<section class="start" id="videos"><h2>영상 속 밤식이 생활템</h2>'
-        f'<p>최근 영상과 같은 상황에서 밤식이가 실제로 쓰는 것들이에요. ({html.escape(data["updated"])} 업데이트)</p>'
-        f'<div class="vgrid">{"".join(cards)}</div></section>{END}'
+        f'{START}<section class="in" id="videos"><h2>영상 속 밤식이 생활템</h2>'
+        f'<p class="sub">최근 영상과 같은 상황에서 밤식이가 실제로 쓰는 것들이에요. ({html.escape(data["updated"])} 업데이트)</p>'
+        f'<div class="vs">{"".join(cards)}</div></section>{END}'
     )
     if START in page:
         page = re.sub(re.escape(START) + ".*?" + re.escape(END), lambda _: section, page, flags=re.S)
     else:
-        anchor = '<section class="start" id="popular">'
-        if anchor not in page:
-            sys.exit("삽입 위치(#popular)를 찾지 못함")
-        page = page.replace(anchor, section + anchor, 1)
+        sys.exit("VIDEOS 표시를 찾지 못함")
     PAGE.write_text(page, encoding="utf-8")
     print(f"영상 {len(cards)}개 반영")
     return 0
