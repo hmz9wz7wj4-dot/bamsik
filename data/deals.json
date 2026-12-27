@@ -3,30 +3,30 @@
  "room_url": "https://open.kakao.com/o/g8pNdu2i",
  "deals": [
   {
-   "link": "https://link.coupang.com/a/jKeflmzrO0",
+   "link": "https://link.coupang.com/a/jOgYfGDGsS",
    "comment": "",
-   "price": 12380,
-   "checked_at": "12/26 19:35",
-   "basis": "쿠팡 60일 평균보다 17% 낮은 60일 최저가",
-   "usual": 14955,
-   "usual_basis": "쿠팡 최근 60일 평균 (폴센트 12/24 확인)",
+   "price": 11470,
+   "checked_at": "12/27 09:35",
+   "basis": "쿠팡 60일 평균보다 30% 낮은 60일 최저가",
+   "usual": 16450,
+   "usual_basis": "쿠팡 최근 60일 평균 (폴센트 12/27 확인)",
+   "low60": 11470,
    "category": "pet",
-   "name": "이나바 강아지 츄르 버라이어티 20p (고구마/당근) 280g",
-   "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/retail/images/2024/11/06/17/8/bd046f3b-aa09-46ab-8134-56bf1b1fe9db.jpg",
-   "low60": 12380
+   "name": "네츄럴코어 강아지 치즈 크래커 치즈맛 500g 3개",
+   "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/2024/04/03/14/5/cf8c4b16-6d91-4fbd-86bc-a1aaa8aab066.jpg"
   },
   {
-   "link": "https://link.coupang.com/a/jKeg9VeFOK",
+   "link": "https://link.coupang.com/a/jOgY4yIvxR",
    "comment": "",
-   "price": 26510,
-   "checked_at": "12/26 19:35",
-   "basis": "쿠팡 60일 평균보다 14% 낮은 60일 최저가",
-   "usual": 30910,
-   "usual_basis": "쿠팡 최근 60일 평균 (폴센트 12/24 확인)",
-   "category": "pet",
-   "name": "하림펫푸드 더리얼 그레인프리 오븐베이크드 연어 1.6kg",
-   "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/vendor_inventory/image_audit/prod/159f187c-1eb3-4150-9255-97ebcf0e0750_fixing_v2.png",
-   "low60": 26510
+   "price": 12170,
+   "checked_at": "12/27 09:36",
+   "basis": "쿠팡 60일 평균보다 32% 낮은 60일 최저가",
+   "usual": 17853,
+   "usual_basis": "쿠팡 최근 60일 평균 (폴센트 12/27 확인)",
+   "low60": 12170,
+   "category": "life",
+   "name": "트윅스 미니스 초코바 990g",
+   "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/193741363978230-a9c838c5-24d0-4372-8205-fe06e5125ff1.jpg"
   }
  ]
 }
