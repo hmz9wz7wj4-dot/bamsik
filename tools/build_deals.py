@@ -8,6 +8,7 @@
 목록에 없는 링크, 가격·확인일 없는 항목은 오류로 멈춘다.
 사용: python3 tools/build_deals.py
 """
+import datetime
 import html
 import json
 import pathlib
@@ -19,6 +20,12 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGE = ROOT / "index.html"
 DATA = ROOT / "data" / "deals.json"
 OUT = ROOT / "deals"
+KST = datetime.timezone(datetime.timedelta(hours=9))
+# 특가가 하나도 없을 때 목록에 대신 보여 줄 상품(밤식이 실사용 + 쿠팡 판매량 상위). index.html 목록에 있어야 한다.
+FALLBACK = ["juZ2mEKvoi", "juZ5fxe0pE", "juZ9LT35l8"]
+# 가격을 확인한 지 하루가 지난 카드에 안내를 띄운다(방에 올린 옛 글의 링크로 들어온 사람용).
+STALE_JS = """<script>(function(){var n=document.querySelector("[data-checked]");if(!n)return;
+if(Date.now()-Date.parse(n.getAttribute("data-checked"))>864e5)n.hidden=false})()</script>"""
 SITE = "https://hmz9wz7wj4-dot.github.io/bamsik"
 NOTICE = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
 
@@ -27,6 +34,7 @@ ROW = re.compile(
     r'<span class="tag (?P<tag>use|rec)">.*?<span class="nm">(?P<nm>[^<]+)</span>',
     re.S,
 )
+ROW_PRICE = re.compile(r'<span class="pr">([^<]+)</span>')
 
 CSS = """:root{--ground:#efe5d6;--paper:#fbf7f1;--ink:#241812;--ink2:#6b5546;--line:#ddcfbd;--fur:#b5692f;--fur-d:#8c4b1c;--use:#2f5e43;--usebg:#dfe9df;--recbg:#ece1d2}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -45,6 +53,7 @@ h1{margin-top:8px;font-size:21px;line-height:1.35;letter-spacing:-.02em}
 .price small{font-size:14px;font-weight:600;color:var(--ink2);margin-left:6px}
 .usual{font-size:14px;color:var(--ink2)}.usual s{margin-right:4px}
 .basis{margin-top:8px;font-size:14px;color:var(--ink2)}
+.stale{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--recbg);font-size:14px;font-weight:700}.stale[hidden]{display:none}
 .cm{margin-top:12px;font-size:15px}
 .chk{margin-top:12px;font-size:13px;color:var(--ink2)}
 .buy{margin-top:16px;display:flex;align-items:center;justify-content:center;height:54px;border-radius:14px;background:var(--fur);color:#fff;font-size:17px;font-weight:800}
@@ -91,6 +100,43 @@ LIST_CSS = """.notice{background:none;border:0;padding:0}
 .more a{border:0;font-weight:500}.more a:last-child{background:var(--fur-d);color:#fff;font-weight:700}"""
 
 
+def checked_iso(text: str, today: datetime.date | None = None) -> str:
+    """'12/26 19:35'(한국 시각, 연도 없음) → ISO. 오늘보다 앞날이면 작년으로 본다."""
+    m = re.fullmatch(r"(\d{1,2})/(\d{1,2}) (\d{1,2}):(\d{2})", text.strip())
+    if not m:
+        return ""
+    today = today or datetime.datetime.now(KST).date()
+    mo, d, h, mi = map(int, m.groups())
+    year = today.year - 1 if (mo, d) > (today.month, today.day) else today.year
+    return f"{year}-{mo:02}-{d:02}T{h:02}:{mi:02}:00+09:00"
+
+
+def empty_page(rows: dict, page: str, room: str) -> str:
+    """오늘 특가가 없을 때: 빈 화면 대신 밤식이 실사용 상품을 보여 준다. 할인이라고 쓰지 않는다."""
+    lis = ""
+    for code in FALLBACK:
+        href = f"https://link.coupang.com/a/{code}"
+        m = rows.get(href)
+        if m is None or m["tag"] != "use":
+            sys.exit(f"FALLBACK 은 index.html 의 실사용 상품이어야 함: {code}")
+        pr = ROW_PRICE.search(page, m.end(), page.index("</a>", m.end()))
+        lis += (
+            f'<a class="li" href="{href}" target="_blank" rel="sponsored noopener"><img src="{m["img"]}" alt="" loading="lazy" referrerpolicy="no-referrer">'
+            f'<span><span class="nm">{m["nm"]}</span>'
+            + (f'<span class="pr">{pr[1].strip()}</span>' if pr else "")
+            + '<span class="at">밤식이 실사용 · 쿠팡에서 보기</span></span></a>'
+        )
+    return (
+        head("밤식이네 특가", "진돗개 밤식이네가 고른 강아지·고양이 용품 특가", f"{SITE}/img/hero.jpg", f"{SITE}/deals/")
+        .replace("</style>", LIST_CSS + "</style>", 1)
+        + '<header class="top"><div><h1>지금은 특가가 없어요</h1><p>많이 싸질 때만 올려요. 그동안 밤식이가 실제로 쓰는 것부터 보세요.</p></div>'
+        '<img src="../img/hero_dog.webp" alt="밤식이"></header>'
+        f'<div class="list">{lis}</div><nav class="more"><a href="{SITE}/">밤식이네 쇼핑 목록</a>'
+        + (f'<a href="{html.escape(room)}" target="_blank" rel="noopener">특가 알림방</a>' if room else "")
+        + "</nav></main></body></html>"
+    )
+
+
 def list_page(items: list, room: str) -> str:
     """items: (code, img, nm, price, checked_at). img·nm·checked_at 은 이미 escape 된 글."""
     times = sorted({i[4] for i in items})
@@ -128,9 +174,8 @@ def main() -> int:
     if room and not room.startswith("https://open.kakao.com/"):
         sys.exit(f"room_url 은 오픈채팅 주소여야 함: {room}")
 
-    if OUT.exists():
-        shutil.rmtree(OUT)
-    OUT.mkdir()
+    # 방에 올린 글이 가리키는 옛 카드는 지우지 않는다(지우면 링크가 깨진다). 오늘 카드만 새로 쓴다.
+    OUT.mkdir(exist_ok=True)
     e = html.escape
     items = []
     for d in data["deals"]:
@@ -171,9 +216,11 @@ def main() -> int:
         price = f'<p class="price">{won(d["price"])}<small>{e(d["checked_at"])} 확인</small></p>'
         if usual:
             price += f'<p class="usual"><s>{won(usual)}</s>{e(d["usual_basis"])}</p>'
+        iso = checked_iso(d["checked_at"])
+        stale = f'<p class="stale" data-checked="{iso}" hidden>확인한 지 하루가 지난 가격이에요. 지금 가격은 쿠팡에서 확인해 주세요.</p>' if iso else ""
         body = (
             f'<article class="card"><div class="pimg"><img src="{r["img"]}" alt="" referrerpolicy="no-referrer"></div>'
-            f'<div class="bd">{tag}<h1>{nm}</h1>{price}'
+            f'<div class="bd">{tag}<h1>{nm}</h1>{price}{stale}'
             f'<p class="basis">{e(d.get("basis", ""))}</p>'
             + (f'<p class="cm">{e(d["comment"])}</p>' if d.get("comment") else "") +
             '<p class="chk">가격·재고·카드 할인은 수시로 바뀌어요. 결제 전에 쿠팡에서 꼭 확인해 주세요.</p>'
@@ -181,9 +228,11 @@ def main() -> int:
             '<nav class="more"><a href="../">다른 특가 보기</a>'
             f'<a href="{SITE}/">밤식이네 쇼핑 목록</a>'
             + (f'<a href="{e(room)}" target="_blank" rel="noopener">특가 알림방</a>' if room else "")
-            + "</nav></main></body></html>"
+            + f"</nav></main>{STALE_JS}</body></html>"
         )
         desc = f"{won(d['price'])} ({d['checked_at']} 확인) · {d.get('basis', '')}"
+        if (OUT / code).exists():
+            shutil.rmtree(OUT / code)
         (OUT / code).mkdir()
         og = r["img"]
         try:  # 2026-12-25 대표 '이거 좋다': 링크 미리보기 자리에 가격 비교 그림
@@ -195,7 +244,7 @@ def main() -> int:
             print(f"가격 비교 그림 실패({code}): {ex}")
         (OUT / code / "index.html").write_text(head(f"{html.unescape(nm)} | 밤식이네 특가", desc, og, url) + body, encoding="utf-8")
         items.append((code, r["img"], nm, d["price"], e(d["checked_at"])))
-    (OUT / "index.html").write_text(list_page(items, room), encoding="utf-8")
+    (OUT / "index.html").write_text(list_page(items, room) if items else empty_page(rows, page, room), encoding="utf-8")
     print(f"특가 카드 {len(items)}개 생성 → deals/")
     return 0
 
