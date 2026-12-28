@@ -25,7 +25,7 @@ ROW = re.compile(
 
 
 def main() -> int:
-    page = PAGE.read_text(encoding="utf-8")
+    page = PAGE.open(encoding="utf-8", newline="").read()  # 줄바꿈(CRLF/LF) 그대로 유지
     data = json.loads(DATA.read_text(encoding="utf-8"))
     rows = {}
     for m in ROW.finditer(page):
@@ -66,7 +66,8 @@ def main() -> int:
         page = re.sub(re.escape(START) + ".*?" + re.escape(END), lambda _: section, page, flags=re.S)
     else:
         sys.exit("VIDEOS 표시를 찾지 못함")
-    PAGE.write_text(page, encoding="utf-8")
+    with PAGE.open("w", encoding="utf-8", newline="") as f:
+        f.write(page)
     print(f"영상 {len(cards)}개 반영")
     return 0
 
