@@ -1,34 +1,59 @@
 {
   "_설명": "영상 속 밤식이 템 구역 데이터. 최신 영상이 위. products는 index.html 카테고리 목록에 이미 있는 [밤식이 실사용] 쿠팡 링크만. 고친 뒤 python3 tools/build_videos.py 실행.",
-  "updated": "2026-12-21",
+  "updated": "2026-12-28",
   "videos": [
     {
-      "id": "myxTgKO-ncI",
-      "title": "갑자기 간지러워서 뒷발로 긁긁",
-      "date": "12월 18일",
-      "note": "털 관리는 매일 빗질로",
-      "products": ["https://link.coupang.com/a/juZ4TYdlO8"]
+      "id": "Mzwhev3Q_z4",
+      "title": "손바닥만 하던 날, 우리 집에 왔어요 | 성장일기 EP.1",
+      "date": "12월 24일",
+      "note": "입양 첫날부터 쓴 기본템",
+      "products": [
+        "https://link.coupang.com/a/juZZFwHF48",
+        "https://link.coupang.com/a/juZ2mEKvoi",
+        "https://link.coupang.com/a/juZ2IFSrRc"
+      ]
+    },
+    {
+      "id": "iMQIA2yBZtA",
+      "title": "입양 30일차, 진돗개가 우리 집을 접수하기까지",
+      "date": "12월 23일",
+      "note": "집 적응할 때 쓴 것",
+      "products": [
+        "https://link.coupang.com/a/juZ10Nf48q",
+        "https://link.coupang.com/a/juZ2mEKvoi"
+      ]
+    },
+    {
+      "id": "T1Wpg1X9XlM",
+      "title": "놀아주면 생기는 일… 마지막엔 손!",
+      "date": "12월 24일",
+      "note": "놀이·훈련할 때 쓰는 것",
+      "products": [
+        "https://link.coupang.com/a/juZ24yEN08",
+        "https://link.coupang.com/a/juZ5fxe0pE"
+      ]
+    },
+    {
+      "id": "oo9rSlxeJsI",
+      "title": "아기 진돗개, 카페 나들이 간 날 ☕ 간식은 한 입에 냠",
+      "date": "12월 22일",
+      "note": "외출 가방에 챙기는 것",
+      "products": [
+        "https://link.coupang.com/a/juZ9LT35l8",
+        "https://link.coupang.com/a/ju0bSrAYH6",
+        "https://link.coupang.com/a/ju0aPvIaS4"
+      ]
     },
     {
       "id": "jIu9oPT6hu8",
       "title": "오늘 산책은 내가 앞장선다",
       "date": "12월 17일",
       "note": "산책 나갈 때 챙기는 것",
-      "products": ["https://link.coupang.com/a/juZ9pQ1UVo", "https://link.coupang.com/a/ju0aPvIaS4", "https://link.coupang.com/a/ju0bbtQb92"]
-    },
-    {
-      "id": "Gojrjx2paNQ",
-      "title": "뭘 봐? 간식 먹는 중인 아기 진돗개",
-      "date": "12월 17일",
-      "note": "밤식이가 먹는 간식",
-      "products": ["https://link.coupang.com/a/juZ5fxe0pE", "https://link.coupang.com/a/juZ9LT35l8", "https://link.coupang.com/a/ju0atIzxJY"]
-    },
-    {
-      "id": "IxpeYMEjqQM",
-      "title": "밤식이 입양 20일, 이렇게 달라졌어요",
-      "date": "12월 26일",
-      "note": "입양 첫날부터 쓴 기본템",
-      "products": ["https://link.coupang.com/a/juZ2mEKvoi", "https://link.coupang.com/a/juZ10Nf48q", "https://link.coupang.com/a/juZZFwHF48"]
+      "products": [
+        "https://link.coupang.com/a/juZ9pQ1UVo",
+        "https://link.coupang.com/a/ju0aPvIaS4",
+        "https://link.coupang.com/a/ju0bbtQb92"
+      ]
     }
   ]
 }
