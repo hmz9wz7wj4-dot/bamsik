@@ -54,8 +54,8 @@ def make(deal: dict, out) -> bool:
         d.rounded_rectangle((bx0, y, e, y + 42), radius=10, fill=c)
         d.text((e + 12, y + 5), f"{v:,}원", font=font("Pretendard-SemiBold.otf", 28), fill=INK)
         y += 62
-    m = re.search(r"폴센트 (\d+/\d+)", deal.get("usual_basis", ""))
-    src = f"60일 평균·최저 폴센트 {m.group(1)} 확인" if m else f"평균 {deal.get('usual_basis', '')}"
+    m = re.search(r"(\d+/\d+) 확인", deal.get("usual_basis", ""))
+    src = f"60일 평균·최저 {m.group(1)} 확인" if m else f"평균 {deal.get('usual_basis', '')}"
     foot = f"지금 가격 {deal['checked_at']} 쿠팡 확인 · {src}"
     d.text((X, 560), foot, font=fit(d, foot, "Pretendard-Regular.otf", 22, 660), fill=SUB)
     im.save(out, optimize=True)
