@@ -1,5 +1,26 @@
 {
  "_설명": "카톡 특가방 글에 거는 특가 카드. 쿠팡 링크는 이 페이지에서만 노출(파트너스 운영정책: 메신저로 쿠팡 링크 직접 발송 금지). link는 index.html 카테고리 목록에 있는 쿠팡 링크여야 하고, 이름·사진·실사용 표시는 거기서 가져온다. price는 checked_at 시각에 쿠팡에서 직접 본 가격만. usual(평소가)은 우리 가격기록 근거(usual_basis)가 있을 때만 넣는다.",
  "room_url": "https://open.kakao.com/o/g8pNdu2i",
- "deals": []
+ "deals": [
+  {
+   "link": "https://link.coupang.com/a/jYytZKRhBs",
+   "comment": "",
+   "price": 7200,
+   "checked_at": "01/02 14:16",
+   "basis": "폴센트에 역대급최저가로 표시된 상품이에요 (01/02 13:20 확인)",
+   "category": "pet",
+   "name": "멍멍워크 강아지 배변봉투 리필 360개입 2개",
+   "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/vendor_inventory/9cef/ece57e179e675812982d3bd88db59dd88a06927641dc27327b4596b9d33e.png"
+  },
+  {
+   "link": "https://link.coupang.com/a/jYytQg52aq",
+   "comment": "",
+   "price": 19900,
+   "checked_at": "01/02 14:16",
+   "basis": "폴센트에 역대급최저가로 표시된 상품이에요 (01/02 13:20 확인)",
+   "category": "pet",
+   "name": "이나바 강아지 져키 츄르비 고항 버라이어티 간식 54p 540g",
+   "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/retail/images/2024/11/06/17/8/d02ecb58-3271-471c-8dce-0e2a4b717ec7.jpg"
+  }
+ ]
 }
